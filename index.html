@@ -52,11 +52,11 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);ou
 <section id="start">
   <div class="hero">
     <h1>Greens <em>Champions</em> Quiz 🏆</h1>
-    <p class="ml">10 ചോദ്യങ്ങൾ, 3 മിനിറ്റ്. കൂടുതൽ ശരിയുത്തരം, കുറഞ്ഞ സമയം — സമ്മാനം നിങ്ങൾക്ക്!</p>
+    <p class="ml">10 ചോദ്യങ്ങൾ, 2 മിനിറ്റ്. കൂടുതൽ ശരിയുത്തരം, കുറഞ്ഞ സമയം — സമ്മാനം നിങ്ങൾക്ക്!</p>
   </div>
   <div class="rules">
     <div><span class="big">10</span><small class="ml">ചോദ്യങ്ങൾ</small></div>
-    <div><span class="big">3:00</span><small class="ml">മിനിറ്റ്</small></div>
+    <div><span class="big">2:00</span><small class="ml">മിനിറ്റ്</small></div>
     <div><span class="big">1</span><small class="ml">അവസരം മാത്രം</small></div>
   </div>
   <form class="card" id="reg" novalidate>
@@ -108,7 +108,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);ou
 .modal .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 </style>
 <section id="quiz" class="hide">
-  <div class="bar"><div class="timer" id="tm" role="timer" aria-live="off">03:00</div><div class="prog"><small id="pt">Question 1 of 10</small><div class="track"><i id="pb"></i></div></div></div>
+  <div class="bar"><div class="timer" id="tm" role="timer" aria-live="off">02:00</div><div class="prog"><small id="pt">Question 1 of 10</small><div class="track"><i id="pb"></i></div></div></div>
   <div class="card">
     <p class="qn" id="qn"></p>
     <p class="qt" id="qt"></p>
@@ -154,8 +154,8 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);ou
 {
 /* ===== Settings — change these ===== */
 const IG_HANDLE = "greensfitnessacademy";   // Instagram page username (without @)
-const WHATSAPP = "919961460933";                        // e.g. "919249179071" to receive results; empty hides the button
-const TOTAL_SEC = 180;                      // 3 minutes
+const WHATSAPP = "919961460933";            // number that receives results; empty hides the button
+const TOTAL_SEC = 120;                      // 2 minutes
 
 const Q = [
  ["Which muscle group is primarily targeted during a squat?","സ്ക്വാട്ട് ചെയ്യുമ്പോൾ പ്രധാനമായും പ്രവർത്തിക്കുന്ന പേശി ഗ്രൂപ്പ് ഏതാണ്?",["Chest","Quadriceps","Biceps"],1],
@@ -171,8 +171,9 @@ const Q = [
 ];
 
 const $=i=>document.getElementById(i), KEY="gfa-quiz-v1";
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S={stage:"start",clicked:false,order:[],ans:{},cur:0,startAt:0,user:null,result:null};
+let S={stage:"start",clicked:false,order:[],opt:{},ans:{},cur:0,startAt:0,user:null,result:null};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.stage)S=Object.assign(S,s)}catch(e){}
 
@@ -195,7 +196,8 @@ $("reg").addEventListener("submit",e=>{
   else if(!S.clicked||!$("followed").checked)m="ആദ്യം പേജ് ഫോളോ ചെയ്യുക / Please follow the page first";
   $("err").textContent=m; if(m)return;
   S.user={nm,ph};S.stage="quiz";S.ans={};S.cur=0;S.startAt=Date.now();
-  S.order=Q.map((_,i)=>i).sort(()=>Math.random()-.5);
+  S.order=shuffle(Q.map((_,i)=>i));S.opt={};
+  Q.forEach((q,i)=>S.opt[i]=shuffle(q[2].map((_,k)=>k)));
   save();startQuiz();
 });
 
@@ -205,11 +207,11 @@ function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60)
 function startQuiz(){show("quiz");render();clearInterval(tick);tick=setInterval(()=>{const l=left();$("tm").textContent=fmt(l);$("tm").classList.toggle("low",l<=30);if(l<=0)finish(true)},250)}
 
 function render(){
-  const qi=S.order[S.cur],q=Q[qi],n=S.cur+1;
+  const qi=S.order[S.cur],q=Q[qi],n=S.cur+1,ord=(S.opt&&S.opt[qi])||q[2].map((_,k)=>k);
   $("qn").textContent="QUESTION "+n+" / 10";$("qt").textContent=q[0];$("qm").textContent=q[1];
   $("pt").textContent="Question "+n+" of 10 · "+Object.keys(S.ans).length+" answered";
   $("pb").style.width=(Object.keys(S.ans).length*10)+"%";
-  $("opts").innerHTML=q[2].map((o,i)=>`<button class="opt" type="button" data-i="${i}" aria-pressed="${S.ans[qi]===i}"><b>${"ABCD"[i]}</b>${esc(o)}</button>`).join("");
+  $("opts").innerHTML=ord.map((k,pos)=>`<button class="opt" type="button" data-i="${k}" aria-pressed="${S.ans[qi]===k}"><b>${"ABCD"[pos]}</b>${esc(q[2][k])}</button>`).join("");
   $("prev").disabled=S.cur===0;$("prev").style.visibility=S.cur===0?"hidden":"visible";
   $("next").textContent=S.cur===9?"Submit ✓":"Next →";
   $("dots").innerHTML=S.order.map((x,i)=>`<button type="button" data-d="${i}" class="${x in S.ans?"done":""} ${i===S.cur?"cur":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
@@ -225,13 +227,13 @@ $("next").addEventListener("click",()=>{if(S.cur<9){S.cur++;save();render();retu
 $("cNo").addEventListener("click",()=>$("confirm").classList.add("hide"));
 $("cYes").addEventListener("click",()=>{$("confirm").classList.add("hide");finish(false)});
 addEventListener("keydown",e=>{if(S.stage!=="quiz"||!$("confirm").classList.contains("hide"))return;
-  const k=e.key.toUpperCase();const i="ABC".indexOf(k);if(i>=0&&e.target.tagName!=="INPUT"){S.ans[S.order[S.cur]]=i;save();render()}});
+  const k=e.key.toUpperCase();const i="ABC".indexOf(k);const qi=S.order[S.cur],ord=(S.opt&&S.opt[qi])||[0,1,2];if(i>=0&&e.target.tagName!=="INPUT"){S.ans[qi]=ord[i];save();render()}});
 
 function finish(timeUp){
   if(S.stage!=="quiz")return;clearInterval(tick);
   const score=Q.reduce((a,q,i)=>a+(S.ans[i]===q[3]?1:0),0);
   const used=Math.min(TOTAL_SEC,Math.round((Date.now()-S.startAt)/1000));
-    S.result={score,used,timeUp,at:new Date().toLocaleString("en-IN")};S.stage="result";save();showResult();
+  S.result={score,used,timeUp,at:new Date().toLocaleString("en-IN")};S.stage="result";save();showResult();
 }
 function showResult(){
   show("result");const r=S.result,u=S.user;
@@ -240,16 +242,13 @@ function showResult(){
   $("rp").textContent=r.timeUp?"സമയം കഴിഞ്ഞു — ഉത്തരങ്ങൾ സ്വയം സമർപ്പിച്ചു.":"നിങ്ങളുടെ ഉത്തരങ്ങൾ സമർപ്പിച്ചു. പങ്കെടുത്തതിന് നന്ദി!";
   $("why").textContent="Submitted "+r.at;
   $("rName").textContent=u.nm;$("rPh").textContent=u.ph;$("rS").textContent=r.score+" / 10";$("rT").textContent=fmt(r.used);
-  
   if(WHATSAPP){const t=`Greens Champions Quiz result%0AName: ${encodeURIComponent(u.nm)}%0APhone: ${u.ph}%0AScore: ${r.score}/10%0ATime: ${fmt(r.used)}`;
     $("wa").href="https://wa.me/"+WHATSAPP+"?text="+t;$("wa").classList.remove("hide")}
 }
 
-function boot(d){if(d&&d.stage)S=Object.assign(S,d);
-  if(S.stage==="quiz"&&S.user){if(left()<=0)finish(true);else startQuiz()}
-  else if(S.stage==="result"&&S.result)showResult();
-  else show("start");}
-boot({});
+if(S.stage==="quiz"&&S.user){if(left()<=0)finish(true);else startQuiz()}
+else if(S.stage==="result"&&S.result)showResult();
+else show("start");
 }
 </script>
 </body>
