@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greens Champions Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g1:#0b3d1f;--g2:#0f7a3a;--g3:#2ee87a;--acc:#ffd400;--card:light-dark(#ffffff,#0f1a14);--ink:light-dark(#0c1a12,#eaf7ee);--soft:light-dark(#5b6b61,#9fb5a7);--line:light-dark(#dfe8e2,#22352a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Inter,"Noto Sans Malayalam",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 80% at 85% 0%,#3cf08a 0%,transparent 55%),linear-gradient(160deg,var(--g1) 0%,var(--g2) 55%,#06210f 100%);background-attachment:fixed}
+.ml{font-family:"Noto Sans Malayalam",Inter,sans-serif}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.5px;margin:0}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:760px;margin:0 auto;padding:22px 16px 6px;display:flex;align-items:center;gap:12px;color:#fff}
+.logo{width:46px;height:46px;border-radius:12px;background:var(--acc);color:#0b3d1f;display:grid;place-items:center;font:28px Anton,sans-serif;flex:none}
+header b{display:block;font-size:17px}header span{font-size:13px;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:10px 16px 48px}
+.card{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hero{color:#fff;padding:18px 0 22px}
+.hero h1{font-size:clamp(40px,9vw,64px)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{margin:10px 0 0;font-size:17px;opacity:.95}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.rules div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:12px;color:#fff;text-align:center}
+.rules .big{font-size:34px;color:var(--acc);display:block}
+.rules small{font-size:13px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=tel]{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:16px}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:14px;border:0;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;width:100%}
+.go{background:var(--g2);color:#fff}.go:disabled{background:var(--line);color:var(--soft);cursor:not-allowed}
+.ig{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);color:#fff}
+.step{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#0b3d1f;font-weight:800;display:grid;place-items:center}
+.check{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600;font-size:15px}
+.check input{width:22px;height:22px;accent-color:var(--g2)}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.err{color:#d6302a;font-size:14px;font-weight:600;min-height:20px;margin:10px 0 0}
+.hide{display:none!important}
+</style>
+<header><div class="logo">G</div><div><b>Greens Fitness Academy</b><span class="ml">ബോഡി ബിൽഡിംഗ് ചാമ്പ്യൻഷിപ്പ് · ഫിറ്റ്നസ് ക്വിസ്</span></div></header>
+<main>
+
+<section id="start">
+  <div class="hero">
+    <h1>Greens <em>Champions</em> Quiz 🏆</h1>
+    <p class="ml">10 ചോദ്യങ്ങൾ, 3 മിനിറ്റ്. കൂടുതൽ ശരിയുത്തരം, കുറഞ്ഞ സമയം — സമ്മാനം നിങ്ങൾക്ക്!</p>
+  </div>
+  <div class="rules">
+    <div><span class="big">10</span><small class="ml">ചോദ്യങ്ങൾ</small></div>
+    <div><span class="big">3:00</span><small class="ml">മിനിറ്റ്</small></div>
+    <div><span class="big">1</span><small class="ml">അവസരം മാത്രം</small></div>
+  </div>
+  <form class="card" id="reg" novalidate>
+    <div style="display:flex;gap:12px;align-items:flex-start"><span class="num">1</span><div style="flex:1">
+      <h2 style="font-size:24px">Your details</h2>
+      <label for="nm" class="ml">പേര് / Name</label>
+      <input type="text" id="nm" autocomplete="name" placeholder="Your full name">
+      <label for="ph" class="ml">മൊബൈൽ നമ്പർ / Phone</label>
+      <input type="tel" id="ph" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number">
+    </div></div>
+    <div class="step"><span class="num">2</span><div style="flex:1">
+      <h2 style="font-size:24px">Follow us on Instagram</h2>
+      <p class="ml" style="margin:6px 0 12px">ക്വിസിൽ പങ്കെടുക്കാൻ ആദ്യം ഞങ്ങളുടെ ഇൻസ്റ്റാഗ്രാം പേജ് ഫോളോ ചെയ്യണം.</p>
+      <a class="btn ig" id="followBtn" target="_blank" rel="noopener">Follow <span id="handleTxt"></span></a>
+      <label class="check ml"><input type="checkbox" id="followed" disabled> ഞാൻ പേജ് ഫോളോ ചെയ്തു / I have followed</label>
+      <p class="note ml">സമ്മാനം വാങ്ങുമ്പോൾ ഫോണിൽ ഫോളോ ചെയ്തത് ഡെസ്കിൽ കാണിക്കണം.</p>
+    </div></div>
+    <div class="step"><span class="num">3</span><div style="flex:1">
+      <button class="btn go" id="begin" type="submit" disabled>Start Quiz · ക്വിസ് തുടങ്ങാം</button>
+      <p class="err ml" id="err"></p>
+    </div></div>
+  </form>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 0;color:#fff}
+.timer{font:40px Anton,sans-serif;background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.3);border-radius:16px;padding:4px 16px;min-width:130px;text-align:center}
+.timer.low{color:#fff;background:#d6302a;border-color:#ff8a80;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.prog{flex:1}.prog small{font-weight:600}
+.track{height:10px;background:rgba(255,255,255,.22);border-radius:9px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.qn{font-size:14px;font-weight:800;color:var(--g2);margin:0 0 6px}
+.qt{font-size:clamp(21px,4.5vw,26px);font-weight:800;line-height:1.25;margin:0}
+.qm{color:var(--soft);margin:6px 0 18px;font-size:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:16px;font-weight:600}
+.opt b{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--line);font-size:15px}
+.opt[aria-pressed=true]{border-color:var(--g2);background:light-dark(#e8f8ee,#123522)}
+.opt[aria-pressed=true] b{background:var(--g2);color:#fff}
+.nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin-top:20px}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;justify-content:center}
+.dots button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+.dots .done{background:var(--g2);color:#fff;border-color:var(--g2)}
+.dots .cur{outline:3px solid var(--acc)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .card{max-width:420px;width:100%;text-align:center}
+.modal .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+</style>
+<section id="quiz" class="hide">
+  <div class="bar"><div class="timer" id="tm" role="timer" aria-live="off">03:00</div><div class="prog"><small id="pt">Question 1 of 10</small><div class="track"><i id="pb"></i></div></div></div>
+  <div class="card">
+    <p class="qn" id="qn"></p>
+    <p class="qt" id="qt"></p>
+    <p class="qm ml" id="qm"></p>
+    <div class="opts" id="opts"></div>
+    <div class="nav"><button class="btn ghost" id="prev" type="button">← Back</button><button class="btn go" id="next" type="button">Next →</button></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+<div class="modal hide" id="confirm"><div class="card">
+  <h2 style="font-size:28px">Submit answers?</h2>
+  <p class="ml" id="cmsg" style="margin:10px 0 0"></p>
+  <div class="row"><button class="btn ghost" id="cNo" type="button">Go back</button><button class="btn go" id="cYes" type="button">Submit</button></div>
+</div></div>
+
+<style>
+.res{text-align:center}
+.score{font:clamp(84px,22vw,130px)/1 Anton,sans-serif;color:var(--g2)}
+.score small{font-size:.4em;color:var(--soft)}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0;text-align:left}
+.meta div{border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.meta span{display:block;font-size:13px;color:var(--soft)}
+.meta b{font-size:17px;overflow-wrap:anywhere}
+.code{font:30px Anton,sans-serif;letter-spacing:3px;background:var(--acc);color:#0b3d1f;border-radius:14px;padding:8px;margin:6px 0 14px}
+</style>
+<section id="result" class="hide">
+  <div class="hero"><h1 id="rh">Well done!</h1><p class="ml" id="rp">നിങ്ങളുടെ ഉത്തരങ്ങൾ സമർപ്പിച്ചു.</p></div>
+  <div class="card res">
+    <div class="score"><span id="sc">0</span><small>/10</small></div>
+    <p style="margin:4px 0 0;font-weight:700" id="why"></p>
+    <div class="meta">
+      <div><span>Name</span><b id="rName"></b></div>
+      <div><span>Phone</span><b id="rPh"></b></div>
+      <div><span>Score</span><b id="rS"></b></div>
+      <div><span>Time taken</span><b id="rT"></b></div>
+    </div>
+    <p class="ml" style="margin:0;font-weight:600">ഈ സ്ക്രീൻ ഡെസ്കിൽ കാണിക്കുക അല്ലെങ്കിൽ സ്ക്രീൻഷോട്ട് എടുത്ത് വെക്കുക · Show this screen at the desk</p>
+    <div class="code" id="rCode"></div>
+    <a class="btn go hide" id="wa" target="_blank" rel="noopener">Send result on WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<script>
+{
+/* ===== Settings — change these ===== */
+const IG_HANDLE = "greensfitnessacademy";   // Instagram page username (without @)
+const WHATSAPP = "917559037970";                        // e.g. "919249179071" to receive results; empty hides the button
+const TOTAL_SEC = 180;                      // 3 minutes
+
+const Q = [
+ ["Which muscle group is primarily targeted during a squat?","സ്ക്വാട്ട് ചെയ്യുമ്പോൾ പ്രധാനമായും പ്രവർത്തിക്കുന്ന പേശി ഗ്രൂപ്പ് ഏതാണ്?",["Chest","Quadriceps","Biceps"],1],
+ ["Which nutrient is primarily responsible for repairing and building muscles?","പേശികളുടെ റിപ്പയറിനും വളർച്ചയ്ക്കും പ്രധാനമായും സഹായിക്കുന്ന പോഷകം ഏതാണ്?",["Protein","Carbohydrates","Fat"],0],
+ ["During a resistance training exercise, which type of muscle contraction occurs when a muscle lengthens while producing force?","റെസിസ്റ്റൻസ് ട്രെയിനിംഗിൽ, ബലം പ്രയോഗിക്കുമ്പോൾ തന്നെ പേശി നീളുന്ന സങ്കോചം ഏത് തരമാണ്?",["Concentric contraction","Eccentric contraction","Isometric contraction"],1],
+ ["Which energy system primarily supplies ATP during an all-out exercise lasting approximately 10–30 seconds?","ഏകദേശം 10–30 സെക്കൻഡ് നീളുന്ന പരമാവധി വ്യായാമത്തിൽ പ്രധാനമായും ATP നൽകുന്ന ഊർജ്ജ സംവിധാനം ഏതാണ്?",["Oxidative system","ATP-PC system","Anaerobic glycolytic system"],2],
+ ["According to the sliding filament theory, which two proteins interact to produce muscle contraction?","സ്ലൈഡിംഗ് ഫിലമെന്റ് തിയറി പ്രകാരം പേശീസങ്കോചത്തിന് കാരണമാകുന്ന രണ്ട് പ്രോട്ടീനുകൾ ഏവ?",["Actin and myosin","Troponin and collagen","Elastin and titin"],0],
+ ["Which muscle is primarily responsible for extending the hip during a deadlift?","ഡെഡ്‌ലിഫ്റ്റിൽ ഹിപ്പ് എക്സ്റ്റൻഷന് പ്രധാനമായും സഹായിക്കുന്ന പേശി ഏതാണ്?",["Rectus abdominis","Gluteus maximus","Rectus femoris"],1],
+ ["Which vitamin plays a key role in calcium absorption?","കാൽസ്യം ആഗിരണത്തിൽ പ്രധാന പങ്ക് വഹിക്കുന്ന വിറ്റാമിൻ ഏതാണ്?",["Vitamin D","Vitamin C","Vitamin B12"],0],
+ ["What is the primary role of the SA node in the human heart?","മനുഷ്യ ഹൃദയത്തിലെ SA നോഡിന്റെ പ്രധാന ധർമ്മം എന്താണ്?",["Pumping blood into the aorta","Initiating the electrical impulse that regulates heart rhythm","Controlling blood oxygen levels"],1],
+ ["Which of the following best describes the length-tension relationship in skeletal muscle?","സ്കെലിറ്റൽ മസിലിലെ ലെങ്ത്-ടെൻഷൻ ബന്ധം ഏറ്റവും നന്നായി വിവരിക്കുന്നത് ഏതാണ്?",["Muscle produces maximum force at its shortest possible length.","Muscle produces optimal force at an ideal overlap between actin and myosin filaments.","Muscle force is independent of its length."],1],
+ ["Which hormone is primarily responsible for lowering blood glucose levels?","രക്തത്തിലെ ഗ്ലൂക്കോസ് നില കുറയ്ക്കുന്ന പ്രധാന ഹോർമോൺ ഏതാണ്?",["Glucagon","Insulin","Cortisol"],1]
+];
+
+const $=i=>document.getElementById(i), KEY="gfa-quiz-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={stage:"start",clicked:false,order:[],ans:{},cur:0,startAt:0,user:null,result:null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.stage)S=Object.assign(S,s)}catch(e){}
+
+$("handleTxt").textContent="@"+IG_HANDLE;
+$("followBtn").href="https://www.instagram.com/"+IG_HANDLE+"/";
+
+function show(id){["start","quiz","result"].forEach(s=>$(s).classList.toggle("hide",s!==id));scrollTo(0,0)}
+function canStart(){$("begin").disabled=!($("followed").checked&&S.clicked)}
+function setClicked(){S.clicked=true;$("followed").disabled=false;save();canStart()}
+if(S.clicked)$("followed").disabled=false;
+
+$("followBtn").addEventListener("click",setClicked);
+$("followed").addEventListener("change",canStart);
+$("reg").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nm=$("nm").value.trim(),ph=$("ph").value.replace(/\D/g,"");
+  let m="";
+  if(nm.length<2)m="ദയവായി പേര് നൽകുക / Please enter your name";
+  else if(ph.length<10)m="ശരിയായ മൊബൈൽ നമ്പർ നൽകുക / Enter a valid phone number";
+  else if(!S.clicked||!$("followed").checked)m="ആദ്യം പേജ് ഫോളോ ചെയ്യുക / Please follow the page first";
+  $("err").textContent=m; if(m)return;
+  S.user={nm,ph};S.stage="quiz";S.ans={};S.cur=0;S.startAt=Date.now();
+  S.order=Q.map((_,i)=>i).sort(()=>Math.random()-.5);
+  save();startQuiz();
+});
+
+let tick=null;
+function left(){return Math.max(0,TOTAL_SEC-Math.floor((Date.now()-S.startAt)/1000))}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function startQuiz(){show("quiz");render();clearInterval(tick);tick=setInterval(()=>{const l=left();$("tm").textContent=fmt(l);$("tm").classList.toggle("low",l<=30);if(l<=0)finish(true)},250)}
+
+function render(){
+  const qi=S.order[S.cur],q=Q[qi],n=S.cur+1;
+  $("qn").textContent="QUESTION "+n+" / 10";$("qt").textContent=q[0];$("qm").textContent=q[1];
+  $("pt").textContent="Question "+n+" of 10 · "+Object.keys(S.ans).length+" answered";
+  $("pb").style.width=(Object.keys(S.ans).length*10)+"%";
+  $("opts").innerHTML=q[2].map((o,i)=>`<button class="opt" type="button" data-i="${i}" aria-pressed="${S.ans[qi]===i}"><b>${"ABCD"[i]}</b>${esc(o)}</button>`).join("");
+  $("prev").disabled=S.cur===0;$("prev").style.visibility=S.cur===0?"hidden":"visible";
+  $("next").textContent=S.cur===9?"Submit ✓":"Next →";
+  $("dots").innerHTML=S.order.map((x,i)=>`<button type="button" data-d="${i}" class="${x in S.ans?"done":""} ${i===S.cur?"cur":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  $("tm").textContent=fmt(left());
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;S.ans[S.order[S.cur]]=+b.dataset.i;save();render()});
+$("dots").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;S.cur=+b.dataset.d;save();render()});
+$("prev").addEventListener("click",()=>{if(S.cur>0){S.cur--;save();render()}});
+$("next").addEventListener("click",()=>{if(S.cur<9){S.cur++;save();render();return}
+  const un=10-Object.keys(S.ans).length;
+  $("cmsg").textContent=un?`${un} ചോദ്യത്തിന് ഉത്തരം നൽകിയിട്ടില്ല. എന്നിട്ടും സമർപ്പിക്കണോ?`:"എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം നൽകി. സമർപ്പിക്കാം?";
+  $("confirm").classList.remove("hide")});
+$("cNo").addEventListener("click",()=>$("confirm").classList.add("hide"));
+$("cYes").addEventListener("click",()=>{$("confirm").classList.add("hide");finish(false)});
+addEventListener("keydown",e=>{if(S.stage!=="quiz"||!$("confirm").classList.contains("hide"))return;
+  const k=e.key.toUpperCase();const i="ABC".indexOf(k);if(i>=0&&e.target.tagName!=="INPUT"){S.ans[S.order[S.cur]]=i;save();render()}});
+
+function finish(timeUp){
+  if(S.stage!=="quiz")return;clearInterval(tick);
+  const score=Q.reduce((a,q,i)=>a+(S.ans[i]===q[3]?1:0),0);
+  const used=Math.min(TOTAL_SEC,Math.round((Date.now()-S.startAt)/1000));
+  const code="GFA-"+(S.user.ph.slice(-4))+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  S.result={score,used,timeUp,code,at:new Date().toLocaleString("en-IN")};S.stage="result";save();showResult();
+}
+function showResult(){
+  show("result");const r=S.result,u=S.user;
+  $("sc").textContent=r.score;
+  $("rh").textContent=r.score>=8?"Champion!":r.score>=5?"Well done!":"Thanks for playing!";
+  $("rp").textContent=r.timeUp?"സമയം കഴിഞ്ഞു — ഉത്തരങ്ങൾ സ്വയം സമർപ്പിച്ചു.":"നിങ്ങളുടെ ഉത്തരങ്ങൾ സമർപ്പിച്ചു. പങ്കെടുത്തതിന് നന്ദി!";
+  $("why").textContent="Submitted "+r.at;
+  $("rName").textContent=u.nm;$("rPh").textContent=u.ph;$("rS").textContent=r.score+" / 10";$("rT").textContent=fmt(r.used);
+  $("rCode").textContent=r.code;
+  if(WHATSAPP){const t=`Greens Champions Quiz result%0AName: ${encodeURIComponent(u.nm)}%0APhone: ${u.ph}%0AScore: ${r.score}/10%0ATime: ${fmt(r.used)}%0ACode: ${r.code}`;
+    $("wa").href="https://wa.me/"+WHATSAPP+"?text="+t;$("wa").classList.remove("hide")}
+}
+
+function boot(d){if(d&&d.stage)S=Object.assign(S,d);
+  if(S.stage==="quiz"&&S.user){if(left()<=0)finish(true);else startQuiz()}
+  else if(S.stage==="result"&&S.result)showResult();
+  else show("start");}
+boot({});
+}
+</script>
+</body>
+</html>
